@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Cây thông Noel 3D tương tác — kéo màn hình để xoay 360 độ, thu phóng và tận hưởng không khí đêm Giáng sinh." />
+    <title>Cây Thông Noel 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main id="app" class="app-shell">
+      <div id="canvas-container" class="canvas-container" aria-label="Khung cảnh cây thông Noel 3D tương tác"></div>
+
+      <!-- Subtle top-left title -->
+      <header class="scene-header">
+        <h1 class="scene-title">Giáng Sinh An Lành</h1>
+        <p class="scene-subtitle" id="interaction-hint">Kéo để xoay 360° · Bấm vào hộp quà hoặc lá thư dưới gốc cây</p>
+      </header>
+
+      <!-- Wish toast when clicking a gift box -->
+      <div id="wish-toast" class="wish-toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Bottom floating HUD control bar -->
+      <nav id="control-bar" class="control-bar" aria-label="Điều khiển khung cảnh 3D"></nav>
+
+      <!-- Subtle CC-BY-4.0 attribution -->
+      <footer class="scene-credit">
+        <a
+          href="https://sketchfab.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="credit-link"
+          title="Giấy phép Creative Commons Attribution 4.0"
+        >
+          3D Model: XMas Tree by anybody (CC-BY-4.0)
+        </a>
+      </footer>
+
+      <!-- Loading overlay for 19.47 MB GLB -->
+      <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite">
+        <div class="loading-card">
+          <div class="loading-star" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2L14.6 8.5L21.5 9.2L16.2 13.7L17.8 20.5L12 16.9L6.2 20.5L7.8 13.7L2.5 9.2L9.4 8.5L12 2Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+                fill="currentColor"
+                fill-opacity="0.2"
+              />
+            </svg>
+          </div>
+          <p class="loading-title">Đang thắp sáng cây thông Noel</p>
+          <div class="loading-bar-track" aria-hidden="true">
+            <div id="loading-bar-fill" class="loading-bar-fill"></div>
+          </div>
+          <p id="loading-percent" class="loading-percent">0%</p>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
